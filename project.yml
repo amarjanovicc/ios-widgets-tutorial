@@ -21,3 +21,20 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_CFBundleDisplayName: Vremenska prognoza
+    dependencies:
+      - target: WidgetDemoWidgets
+  WidgetDemoWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - WidgetDemoWidgets
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: hr.foi.rampu.widgetdemo.widgets
+        GENERATE_INFOPLIST_FILE: YES
+    info:
+      path: WidgetDemoWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: Vremenska prognoza
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
