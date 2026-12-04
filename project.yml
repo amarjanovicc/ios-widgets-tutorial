@@ -15,6 +15,12 @@ targets:
     platform: iOS
     sources:
       - WidgetDemo
+      - Shared
+    entitlements:
+      path: WidgetDemo/WidgetDemo.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.hr.foi.rampu.widgetdemo
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: hr.foi.rampu.widgetdemo
@@ -23,11 +29,20 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: Vremenska prognoza
     dependencies:
       - target: WidgetDemoWidgets
+    scheme:
+      testTargets:
+        - WidgetDemoTests
   WidgetDemoWidgets:
     type: app-extension
     platform: iOS
     sources:
       - WidgetDemoWidgets
+      - Shared
+    entitlements:
+      path: WidgetDemoWidgets/WidgetDemoWidgets.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.hr.foi.rampu.widgetdemo
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: hr.foi.rampu.widgetdemo.widgets
@@ -38,3 +53,14 @@ targets:
         CFBundleDisplayName: Vremenska prognoza
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
+  WidgetDemoTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - WidgetDemoTests
+    dependencies:
+      - target: WidgetDemo
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: hr.foi.rampu.widgetdemo.tests
+        GENERATE_INFOPLIST_FILE: YES
