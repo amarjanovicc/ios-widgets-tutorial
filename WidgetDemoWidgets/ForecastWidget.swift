@@ -26,4 +26,6 @@ struct ForecastWidget: Widget {
     ForecastWidget()
 } timeline: {
     ForecastEntry(date: .now, cityName: "Varaždin", temperature: 10)
+    ForecastEntry(date: .now.addingTimeInterval(3600), cityName: "Varaždin", temperature: 11)
+    ForecastEntry(date: .now.addingTimeInterval(7200), cityName: "Varaždin", temperature: 12)
 }
