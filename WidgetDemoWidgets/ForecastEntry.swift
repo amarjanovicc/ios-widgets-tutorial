@@ -4,5 +4,6 @@ import WidgetKit
 struct ForecastEntry: TimelineEntry {
     let date: Date
     let cityName: String
-    let temperature: Int
+    let current: HourlyForecast
+    let upcoming: [HourlyForecast]
 }

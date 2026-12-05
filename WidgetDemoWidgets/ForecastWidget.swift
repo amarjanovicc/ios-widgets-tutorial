@@ -17,15 +17,25 @@ struct ForecastWidget: Widget {
                 }
         }
         .configurationDisplayName("Vremenska prognoza")
-        .description("Prikazuje temperaturu za odabrani grad.")
+        .description("Prikazuje temperaturu i prognozu po satima za odabrani grad.")
         .supportedFamilies([.systemSmall, .systemMedium])
     }
 }
 
-#Preview(as: .systemSmall) {
+#Preview(as: .systemMedium) {
     ForecastWidget()
 } timeline: {
-    ForecastEntry(date: .now, cityName: "Varaždin", temperature: 10)
-    ForecastEntry(date: .now.addingTimeInterval(3600), cityName: "Varaždin", temperature: 11)
-    ForecastEntry(date: .now.addingTimeInterval(7200), cityName: "Varaždin", temperature: 12)
+    ForecastEntry(
+        date: .now,
+        cityName: "Varaždin",
+        current: HourlyForecast(date: .now, temperature: 12.4, condition: .partlyCloudy, isDay: true),
+        upcoming: (1...5).map { hour in
+            HourlyForecast(
+                date: .now.addingTimeInterval(Double(hour) * 3600),
+                temperature: 12 - Double(hour),
+                condition: .cloudy,
+                isDay: true
+            )
+        }
+    )
 }
