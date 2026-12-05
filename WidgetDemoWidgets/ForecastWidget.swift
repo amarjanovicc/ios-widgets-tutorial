@@ -28,14 +28,17 @@ struct ForecastWidget: Widget {
     ForecastEntry(
         date: .now,
         cityName: "Varaždin",
-        current: HourlyForecast(date: .now, temperature: 12.4, condition: .partlyCloudy, isDay: true),
-        upcoming: (1...5).map { hour in
-            HourlyForecast(
-                date: .now.addingTimeInterval(Double(hour) * 3600),
-                temperature: 12 - Double(hour),
-                condition: .cloudy,
-                isDay: true
-            )
-        }
+        state: .loaded(
+            current: HourlyForecast(date: .now, temperature: 12.4, condition: .partlyCloudy, isDay: true),
+            upcoming: (1...5).map { hour in
+                HourlyForecast(
+                    date: .now.addingTimeInterval(Double(hour) * 3600),
+                    temperature: 12 - Double(hour),
+                    condition: .cloudy,
+                    isDay: true
+                )
+            }
+        )
     )
+    ForecastEntry(date: .now, cityName: "Varaždin", state: .unavailable)
 }

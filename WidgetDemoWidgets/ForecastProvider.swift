@@ -24,8 +24,7 @@ struct ForecastProvider: TimelineProvider {
         return ForecastEntry(
             date: .now,
             cityName: CityCatalog.defaultCity.name,
-            current: hours[0],
-            upcoming: Array(hours.dropFirst())
+            state: .loaded(current: hours[0], upcoming: Array(hours.dropFirst()))
         )
     }
 
@@ -49,10 +48,15 @@ struct ForecastProvider: TimelineProvider {
             let nextRefresh = Date.now.addingTimeInterval(Schedule.interval)
             return Timeline(entries: entries, policy: .after(nextRefresh))
         } catch {
-            // Pogreške se obrađuju u koraku 8. Za sada samo pokušavamo ponovno za 5 minuta.
-            let nextRefresh = Date.now.addingTimeInterval(Schedule.retryInterval)
-            return Timeline(entries: [], policy: .after(nextRefresh))
+            return makeUnavailableTimeline(for: city)
         }
+    }
+
+    // Bez mreže widget to prikaže i pokuša ponovno za 5 minuta.
+    private func makeUnavailableTimeline(for city: City) -> Timeline<ForecastEntry> {
+        let entry = ForecastEntry(date: .now, cityName: city.name, state: .unavailable)
+        let nextRefresh = Date.now.addingTimeInterval(Schedule.retryInterval)
+        return Timeline(entries: [entry], policy: .after(nextRefresh))
     }
 
     // Po jedan unos za svaki sat unaprijed, počevši od sata u kojem se nalazimo.
@@ -74,8 +78,7 @@ struct ForecastProvider: TimelineProvider {
         return ForecastEntry(
             date: isCurrent ? .now : hours[index].date,
             cityName: city.name,
-            current: hours[index],
-            upcoming: Array(upcoming)
+            state: .loaded(current: hours[index], upcoming: Array(upcoming))
         )
     }
 }

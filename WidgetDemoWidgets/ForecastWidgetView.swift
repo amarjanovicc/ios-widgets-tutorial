@@ -38,24 +38,30 @@ struct ForecastWidgetView: View {
     // Mali widget prikazuje manje sati od srednjeg.
     @ViewBuilder
     private var content: some View {
-        if family == .systemSmall {
-            currentTemperature
-            hourlyRow(Array(entry.upcoming.prefix(Style.smallHourCount)))
-        } else {
-            HStack {
-                currentTemperature
-                Spacer()
-                hourlyRow(entry.upcoming)
-                    .frame(maxWidth: 220)
+        switch entry.state {
+        case .loaded(let current, let upcoming):
+            if family == .systemSmall {
+                currentTemperature(current)
+                hourlyRow(Array(upcoming.prefix(Style.smallHourCount)))
+            } else {
+                HStack {
+                    currentTemperature(current)
+                    Spacer()
+                    hourlyRow(upcoming)
+                        .frame(maxWidth: 220)
+                }
             }
+        case .unavailable:
+            Label("Prognoza nije dostupna", systemImage: "wifi.slash")
+                .font(.subheadline.weight(.medium))
         }
     }
 
-    private var currentTemperature: some View {
+    private func currentTemperature(_ hour: HourlyForecast) -> some View {
         HStack(spacing: 8) {
-            icon(for: entry.current)
+            icon(for: hour)
                 .font(.system(size: 30))
-            Text(formatted(entry.current.temperature))
+            Text(formatted(hour.temperature))
                 .font(.system(size: 40, weight: .medium))
                 .minimumScaleFactor(0.8)
         }
