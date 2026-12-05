@@ -4,6 +4,7 @@ import Foundation
 struct SharedStore {
     private enum Key {
         static let selectedCityID = "selectedCityID"
+        static let weeklySummary = "weeklySummary"
     }
 
     private let defaults: UserDefaults
@@ -19,5 +20,20 @@ struct SharedStore {
                 .flatMap(CityCatalog.city(withID:)) ?? CityCatalog.defaultCity
         }
         nonmutating set { defaults.set(newValue.id, forKey: Key.selectedCityID) }
+    }
+
+    var weeklySummary: WeeklySummary? {
+        get {
+            defaults.data(forKey: Key.weeklySummary)
+                .flatMap { try? JSONDecoder().decode(WeeklySummary.self, from: $0) }
+        }
+        nonmutating set {
+            defaults.set(newValue.flatMap { try? JSONEncoder().encode($0) }, forKey: Key.weeklySummary)
+        }
+    }
+
+    // Tjedni sažetak vrijedi samo za grad za koji je preuzet.
+    func weeklySummary(for city: City) -> WeeklySummary? {
+        weeklySummary.flatMap { $0.cityID == city.id ? $0 : nil }
     }
 }
