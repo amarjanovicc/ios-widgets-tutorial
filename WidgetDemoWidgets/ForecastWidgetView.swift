@@ -1,3 +1,4 @@
+import AppIntents
 import SwiftUI
 import WidgetKit
 
@@ -12,14 +13,26 @@ struct ForecastWidgetView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(entry.cityName)
-                .font(.headline)
-                .lineLimit(1)
+            header
             content
             Spacer(minLength: 0)
         }
         .foregroundStyle(.white)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+    }
+
+    private var header: some View {
+        HStack {
+            Text(entry.cityName)
+                .font(.headline)
+                .lineLimit(1)
+            Spacer()
+            Button(intent: NextCityIntent()) {
+                Image(systemName: "arrow.right.circle.fill")
+                    .font(.title3)
+            }
+            .buttonStyle(.plain)
+        }
     }
 
     // Mali widget prikazuje manje sati od srednjeg.

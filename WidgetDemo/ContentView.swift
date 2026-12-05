@@ -3,6 +3,7 @@ import WidgetKit
 
 struct ContentView: View {
     @State private var selectedCity = SharedStore().selectedCity
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         NavigationStack {
@@ -21,6 +22,12 @@ struct ContentView: View {
                 .foregroundStyle(.primary)
             }
             .navigationTitle("Vremenska prognoza")
+            .onChange(of: scenePhase) { _, newPhase in
+                // Gumb na widgetu mogao je promijeniti grad dok je aplikacija bila u pozadini.
+                if newPhase == .active {
+                    selectedCity = SharedStore().selectedCity
+                }
+            }
         }
     }
 
