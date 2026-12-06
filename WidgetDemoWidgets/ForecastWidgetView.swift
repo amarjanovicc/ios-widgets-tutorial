@@ -15,6 +15,9 @@ struct ForecastWidgetView: View {
         VStack(alignment: .leading, spacing: 6) {
             header
             content
+            if family != .systemSmall, let weekly = entry.weekly {
+                weeklyLine(weekly)
+            }
             Spacer(minLength: 0)
         }
         .foregroundStyle(.white)
@@ -82,6 +85,12 @@ struct ForecastWidgetView: View {
                 .frame(maxWidth: .infinity)
             }
         }
+    }
+
+    private func weeklyLine(_ weekly: WeeklySummary) -> some View {
+        Text("Tjedan: \(formatted(weekly.minimum)) do \(formatted(weekly.maximum)), preuzeto u \(weekly.downloadedAt, format: .dateTime.hour().minute())")
+            .font(.caption)
+            .foregroundStyle(.white.opacity(Style.secondaryOpacity))
     }
 
     private func icon(for hour: HourlyForecast) -> some View {

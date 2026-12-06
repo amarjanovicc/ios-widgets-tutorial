@@ -24,7 +24,8 @@ struct ForecastProvider: TimelineProvider {
         return ForecastEntry(
             date: .now,
             cityName: CityCatalog.defaultCity.name,
-            state: .loaded(current: hours[0], upcoming: Array(hours.dropFirst()))
+            state: .loaded(current: hours[0], upcoming: Array(hours.dropFirst())),
+            weekly: nil
         )
     }
 
@@ -54,7 +55,7 @@ struct ForecastProvider: TimelineProvider {
 
     // Bez mreže widget to prikaže i pokuša ponovno za 5 minuta.
     private func makeUnavailableTimeline(for city: City) -> Timeline<ForecastEntry> {
-        let entry = ForecastEntry(date: .now, cityName: city.name, state: .unavailable)
+        let entry = ForecastEntry(date: .now, cityName: city.name, state: .unavailable, weekly: store.weeklySummary(for: city))
         let nextRefresh = Date.now.addingTimeInterval(Schedule.retryInterval)
         return Timeline(entries: [entry], policy: .after(nextRefresh))
     }
@@ -78,7 +79,8 @@ struct ForecastProvider: TimelineProvider {
         return ForecastEntry(
             date: isCurrent ? .now : hours[index].date,
             cityName: city.name,
-            state: .loaded(current: hours[index], upcoming: Array(upcoming))
+            state: .loaded(current: hours[index], upcoming: Array(upcoming)),
+            weekly: store.weeklySummary(for: city)
         )
     }
 }

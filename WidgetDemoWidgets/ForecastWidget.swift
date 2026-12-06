@@ -38,7 +38,8 @@ struct ForecastWidget: Widget {
                     isDay: true
                 )
             }
-        )
+        ),
+        weekly: WeeklySummary(cityID: "varazdin", minimum: -1, maximum: 15, downloadedAt: .now)
     )
-    ForecastEntry(date: .now, cityName: "Varaždin", state: .unavailable)
+    ForecastEntry(date: .now, cityName: "Varaždin", state: .unavailable, weekly: nil)
 }

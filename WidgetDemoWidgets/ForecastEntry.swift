@@ -10,4 +10,5 @@ struct ForecastEntry: TimelineEntry {
     let date: Date
     let cityName: String
     let state: ForecastState
+    let weekly: WeeklySummary?
 }
