@@ -1,19 +1,32 @@
 import SwiftUI
 import WidgetKit
 
-struct ForecastWidget: Widget {
-    private enum Background {
-        static let top = Color(red: 0.11, green: 0.29, blue: 0.57)
-        static let bottom = Color(red: 0.17, green: 0.40, blue: 0.73)
+// Gradijent pozadine: u tamnoj temi je tamniji, a bijeli tekst ostaje čitljiv.
+private struct WidgetBackground: View {
+    @Environment(\.colorScheme) private var colorScheme
+
+    var body: some View {
+        LinearGradient(colors: colors, startPoint: .top, endPoint: .bottom)
     }
 
+    private var colors: [Color] {
+        switch colorScheme {
+        case .dark:
+            return [Color(red: 0.05, green: 0.13, blue: 0.30), Color(red: 0.09, green: 0.21, blue: 0.46)]
+        default:
+            return [Color(red: 0.11, green: 0.29, blue: 0.57), Color(red: 0.17, green: 0.40, blue: 0.73)]
+        }
+    }
+}
+
+struct ForecastWidget: Widget {
     let kind = "ForecastWidget"
 
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: kind, provider: ForecastProvider()) { entry in
             ForecastWidgetView(entry: entry)
                 .containerBackground(for: .widget) {
-                    LinearGradient(colors: [Background.top, Background.bottom], startPoint: .top, endPoint: .bottom)
+                    WidgetBackground()
                 }
         }
         .configurationDisplayName("Vremenska prognoza")
@@ -39,7 +52,8 @@ struct ForecastWidget: Widget {
                 )
             }
         ),
+        unit: .celsius,
         weekly: WeeklySummary(cityID: "varazdin", minimum: -1, maximum: 15, downloadedAt: .now)
     )
-    ForecastEntry(date: .now, cityName: "Varaždin", state: .unavailable, weekly: nil)
+    ForecastEntry(date: .now, cityName: "Varaždin", state: .unavailable, unit: .celsius, weekly: nil)
 }

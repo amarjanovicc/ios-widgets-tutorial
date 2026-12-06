@@ -30,6 +30,13 @@ struct ForecastWidgetView: View {
                 .font(.headline)
                 .lineLimit(1)
             Spacer()
+            if family != .systemSmall {
+                Button(intent: ToggleTemperatureUnitIntent()) {
+                    Text(entry.unit.symbol)
+                        .font(.subheadline.weight(.semibold))
+                }
+                .buttonStyle(.plain)
+            }
             Button(intent: NextCityIntent()) {
                 Image(systemName: "arrow.right.circle.fill")
                     .font(.title3)
@@ -99,6 +106,6 @@ struct ForecastWidgetView: View {
     }
 
     private func formatted(_ temperature: Double) -> String {
-        "\(Int(temperature.rounded()))°"
+        entry.unit.format(temperature)
     }
 }

@@ -5,6 +5,7 @@ struct SharedStore {
     private enum Key {
         static let selectedCityID = "selectedCityID"
         static let weeklySummary = "weeklySummary"
+        static let temperatureUnit = "temperatureUnit"
     }
 
     private let defaults: UserDefaults
@@ -20,6 +21,14 @@ struct SharedStore {
                 .flatMap(CityCatalog.city(withID:)) ?? CityCatalog.defaultCity
         }
         nonmutating set { defaults.set(newValue.id, forKey: Key.selectedCityID) }
+    }
+
+    var temperatureUnit: TemperatureUnit {
+        get {
+            defaults.string(forKey: Key.temperatureUnit)
+                .flatMap(TemperatureUnit.init(rawValue:)) ?? .celsius
+        }
+        nonmutating set { defaults.set(newValue.rawValue, forKey: Key.temperatureUnit) }
     }
 
     var weeklySummary: WeeklySummary? {

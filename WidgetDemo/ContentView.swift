@@ -5,6 +5,7 @@ struct ContentView: View {
     let downloader: WeeklyDownloader
 
     @State private var selectedCity = SharedStore().selectedCity
+    @State private var unit = SharedStore().temperatureUnit
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
@@ -25,6 +26,7 @@ struct ContentView: View {
                     .foregroundStyle(.primary)
                 }
 
+                unitSection
                 weeklySection
             }
             .navigationTitle("Vremenska prognoza")
@@ -32,7 +34,23 @@ struct ContentView: View {
                 // Gumb na widgetu mogao je promijeniti grad dok je aplikacija bila u pozadini.
                 if newPhase == .active {
                     selectedCity = SharedStore().selectedCity
+                    unit = SharedStore().temperatureUnit
                 }
+            }
+        }
+    }
+
+    private var unitSection: some View {
+        Section("Jedinica") {
+            Picker("Jedinica", selection: $unit) {
+                ForEach(TemperatureUnit.allCases) { unit in
+                    Text(unit.symbol).tag(unit)
+                }
+            }
+            .pickerStyle(.segmented)
+            .onChange(of: unit) { _, newUnit in
+                SharedStore().temperatureUnit = newUnit
+                WidgetCenter.shared.reloadAllTimelines()
             }
         }
     }

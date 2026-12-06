@@ -48,4 +48,12 @@ final class SharedStoreTests: XCTestCase {
         XCTAssertNotNil(store.weeklySummary(for: CityCatalog.all[0]))
         XCTAssertNil(store.weeklySummary(for: CityCatalog.all[1]))
     }
+
+    func testTemperatureUnitDefaultsToCelsiusAndIsPersisted() {
+        XCTAssertEqual(SharedStore(defaults: defaults).temperatureUnit, .celsius)
+
+        SharedStore(defaults: defaults).temperatureUnit = .fahrenheit
+
+        XCTAssertEqual(SharedStore(defaults: defaults).temperatureUnit, .fahrenheit)
+    }
 }
